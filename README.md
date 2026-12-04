@@ -1,7 +1,7 @@
 # Analyse Commerciale & Performance des Ventes — Base de Données Chinook (SQL)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white)
-![Domaine](https://shields.io)
-![Domaine](https://shields.io)
+![Statut](https://img.shields.io/badge/Statut-4479A1?style=flat&logo=terminé&logoColor=green)
+![Domaine](https://img.shields.io/badge/Doamine-4479A1?style=flat&logo=DataAnalytics&BusinessIntelligence&logoColor=orange)
 
 
 ##  Contexte du projet
