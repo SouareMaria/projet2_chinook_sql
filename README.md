@@ -1,8 +1,9 @@
 # Analyse Commerciale & Performance des Ventes — Base de Données Chinook (SQL)
 
-![SQL](https://img.shields.io/badge/SQL-blue?logo=SQL)
+![SQL](https://shields.io)
 ![Statut](https://shields.io)
 ![Domain](https://shields.io)
+
 
 ##  Contexte du projet
 Ce projet consiste en une analyse exploratoire et commerciale complète de **Chinook**, une base de données relationnelle représentant une boutique de musique numérique (similaire à iTunes). 
