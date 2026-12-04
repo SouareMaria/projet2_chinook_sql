@@ -1,10 +1,7 @@
 # Analyse Commerciale & Performance des Ventes — Base de Données Chinook (SQL)
-
-[![SQL](https://shields.io)](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2FSQL-blue%3Flogo%3Dsql
-)
-[![Statut](https://shields.io)](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2FStatut-vert%3Flogo%3Dstatut
-)
-![Domain](https://shields.io)
+![SQL](https://shields.io)
+![Statut](https://shields.io)
+![Domaine](https://shields.io)
 
 
 ##  Contexte du projet
