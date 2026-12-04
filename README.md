@@ -1,5 +1,5 @@
 # Analyse Commerciale & Performance des Ventes — Base de Données Chinook (SQL)
-![SQL](https://img.shields.io/badge/SQL-blue%3Flogo%3DSQL)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white)
 ![Domaine](https://shields.io)
 ![Domaine](https://shields.io)
 
