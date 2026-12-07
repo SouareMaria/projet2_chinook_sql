@@ -11,6 +11,11 @@ L'objectif est de répondre à **26 problématiques métier** couvrant l'ensembl
 
 ---
 
+## 📈 Tableau de bord Power BI
+Données agrégées et nettoyées via SQL, puis visualisées sous **Power BI** afin de synthétiser les indicateurs clés de performance (chiffre d'affaires par pays, performance des agents commerciaux, évolution annuelle et top artistes).
+
+![Dashboard Power BI](images/dashboard_chinook.png)
+
 ##  Architecture des données
 La base **Chinook** s'articule autour de **11 tables relationnelles** interconnectées :
 * **Ventes & Facturation** : `invoice`, `invoice_line`
