@@ -253,15 +253,15 @@ LIMIT 1;
 /*20. Meilleur agent global : Quel agent de vente a réalisé le plus de
 ventes en tout ?*/
 
-
 SELECT employee.employee_id,
 	employee.first_name || ' ' || employee.last_name AS Agent_Full_Name,
-	COUNT(*) AS Total_global_Agent,
+	COUNT(DISTINCT customer.customer_id) AS Total_customers,
+	COUNT(invoice.invoice_id) AS Total_invoices,
 	ROUND(SUM(invoice.total), 2) AS Total_Ventes_Agent
 FROM employee
 JOIN customer ON  employee.employee_id = customer.support_rep_id 
 JOIN invoice ON customer.customer_id = invoice.customer_id
-GROUP BY employee.employee_id
+GROUP BY employee.employee_id, Agent_Full_Name
 ORDER BY Total_Ventes_Agent DESC
 LIMIT 1;
 
@@ -284,6 +284,7 @@ Quel pays a dépensé le plus ?*/
 
 SELECT
 	billing_country AS Country,
+	    COUNT(invoice_id) AS total_invoices,
 	ROUND(SUM(invoice.total),2) AS Total_Ventes_Country
 FROM invoice
 GROUP BY billing_country
@@ -343,3 +344,55 @@ JOIN invoice_line ON track.track_id = invoice_line.track_id
 GROUP BY media_type.media_type_id, Media_Type_Name
 ORDER BY Total_Media_Type DESC
 LIMIT 1;
+----
+/*CRÉATION DE VUES SQL POUR L'AUTOMATISATION DU REPORTING (POWER BI)*/
+/* 1. Vue : Évolution annuelle des ventes*/
+
+CREATE OR REPLACE VIEW vw_ventes_par_annee AS
+SELECT 
+	EXTRACT (YEAR FROM invoice_date) AS invoice_year,
+	COUNT(invoice_id) AS Total_invoices,
+	SUM(invoice.total) AS Total_Sales
+FROM invoice
+WHERE EXTRACT (YEAR FROM invoice_date) IN (2021,2022)
+GROUP BY  EXTRACT (YEAR FROM invoice_date)
+ORDER BY invoice_year;
+
+
+/* 2. Vue : chiffre d'affaires total par pays*/
+CREATE OR REPLACE VIEW vw_ventes_par_pays AS
+SELECT
+	billing_country AS Country,
+	    COUNT(invoice_id) AS total_invoices,
+	ROUND(SUM(invoice.total),2) AS Total_Ventes_Country
+FROM invoice
+GROUP BY billing_country
+ORDER BY Total_Ventes_Country DESC;
+
+/* 3. Vue: Performance commerciale par agent de vente */
+CREATE OR REPLACE VIEW vw_performance_agents AS
+SELECT employee.employee_id,
+	employee.first_name || ' ' || employee.last_name AS Agent_Full_Name,
+	COUNT(DISTINCT customer.customer_id) AS Total_customers,
+	COUNT(invoice.invoice_id) AS Total_invoices,
+	ROUND(SUM(invoice.total), 2) AS Total_Ventes_Agent
+FROM employee
+JOIN customer ON  employee.employee_id = customer.support_rep_id 
+JOIN invoice ON customer.customer_id = invoice.customer_id
+GROUP BY employee.employee_id, Agent_Full_Name
+ORDER BY Total_Ventes_Agent DESC;
+
+/* 4. Vue: Classement des artistes les plus vendus*/
+CREATE OR REPLACE VIEW vw_top_artistes AS
+SELECT artist.artist_id, 
+	artist.name AS Artist_Name,
+	SUM(invoice_line.quantity) AS Total_Tracks_SoldTop3,
+	ROUND(SUM(invoice_line.unit_price * invoice_line.quantity), 2) AS Total_Artist_Sales
+FROM artist
+JOIN album ON artist.artist_id = album.artist_id
+JOIN track ON album.album_id = track.album_id
+JOIN invoice_line ON track.track_id = invoice_line.track_id
+GROUP BY artist.artist_id, artist.name
+ORDER BY Total_Tracks_SoldTop3 DESC 
+LIMIT 3;
+/* Exemple d'utilisation pour interroger directement le rapport à jour : SELECT * FROM vw_par_ventes_pays;*/
