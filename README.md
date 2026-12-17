@@ -11,10 +11,14 @@ L'objectif est de répondre à **26 problématiques métier** couvrant l'ensembl
 
 ---
 
-## 📈 Tableau de bord Power BI
-Données agrégées et nettoyées via SQL, puis visualisées sous **Power BI** afin de synthétiser les indicateurs clés de performance (chiffre d'affaires par pays, performance des agents commerciaux, évolution annuelle et top artistes).
+## Automatisation des Rapports (Vues SQL)
+Afin de standardiser et d'automatiser l'extraction des indicateurs clés de performance sans avoir à réécrire les requêtes complexes, les analyses principales ont été encapsulées sous forme de **vues SQL réutilisables** (`CREATE OR REPLACE VIEW`) :
+*  `vw_ventes_par_annee` : Suivi de l'évolution annuelle du chiffre d'affaires.
+*  `vw_ventes_par_pays`: Répartition géographique des ventes.
+*   `vw_performance_agents`: Bilan commercial par agent de vente.
+*    `vw_top_artistes`: Classement des artistes les plus vendus.
 
-![Dashboard Power BI](schema/Dashboard_chinook_SQL.PNG)
+![Aperçu des rêquetes SQL](schema/sql_chinook_CA.PNG)
 
 ##  Architecture des données
 La base **Chinook** s'articule autour de **11 tables relationnelles** interconnectées :
